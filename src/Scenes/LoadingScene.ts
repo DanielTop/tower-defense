@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import ZombieEnemy from '@/Models/Enemy/ZombieEnemy'
+import FemaleZombieEnemy from '@/Models/Enemy/FemaleZombieEnemy'
 import { scene, WIDTH, HEIGHT } from '@/config'
 import colors from '@/modules/colors'
 
@@ -24,8 +25,15 @@ export default class LoadingScene extends Phaser.Scene {
             .image('refresh', 'refresh.png')
             .image('arrowTowerButton', 'towers/arrow-icon.png')
             .image('magicTowerButton', 'towers/magic-icon.png')
+            .image('goldFarmButton', 'towers/gold-farm-icon.png')
+            .image('cannonTowerButton', 'towers/cannon-icon.png')
+            .image('iceTowerButton', 'towers/ice-icon.png')
+            .image('fireTowerButton', 'towers/fire-icon.png')
             .image('arrowProjectile', 'towers/projectiles/arrow.png')
             .image('magicBallProjectile', 'towers/projectiles/magic-ball.png')
+            .image('cannonBallProjectile', 'towers/projectiles/cannon-ball.png')
+            .image('iceShardProjectile', 'towers/projectiles/ice-shard.png')
+            .image('fireBallProjectile', 'towers/projectiles/fire-ball.png')
             .image('spawner', 'towers/tower-placeholder.png')
             // Load audio
             .audio('buttonClick', 'sounds/button-click.mp3')
@@ -47,6 +55,18 @@ export default class LoadingScene extends Phaser.Scene {
                 frameWidth: 125,
                 frameHeight: 150,
             })
+            .spritesheet('cannonTowerIdle', 'towers/cannon-tower.png', {
+                frameWidth: 125,
+                frameHeight: 150,
+            })
+            .spritesheet('iceTowerIdle', 'towers/ice-tower.png', {
+                frameWidth: 125,
+                frameHeight: 150,
+            })
+            .spritesheet('fireTowerIdle', 'towers/fire-tower.png', {
+                frameWidth: 125,
+                frameHeight: 150,
+            })
             .spritesheet(ZombieEnemy.spriteKeys.walk, 'enemies/1.zombie/walk.png', {
                 frameWidth: 107.5,
                 frameHeight: 130,
@@ -57,6 +77,22 @@ export default class LoadingScene extends Phaser.Scene {
             })
             .spritesheet(ZombieEnemy.spriteKeys.attack, 'enemies/1.zombie/attack.png', {
                 frameWidth: 104,
+                frameHeight: 130,
+            })
+            // Female zombie (разные размеры кадров!)
+            // walk: 1176px / 10 кадров = 117.6
+            .spritesheet(FemaleZombieEnemy.spriteKeys.walk, 'enemies/2.zombie-female/walk.png', {
+                frameWidth: 117.6,
+                frameHeight: 130,
+            })
+            // die: 1702px / 12 кадров = 141.83
+            .spritesheet(FemaleZombieEnemy.spriteKeys.die, 'enemies/2.zombie-female/die.png', {
+                frameWidth: 141.83,
+                frameHeight: 130,
+            })
+            // attack: 941px / 8 кадров = 117.625
+            .spritesheet(FemaleZombieEnemy.spriteKeys.attack, 'enemies/2.zombie-female/attack.png', {
+                frameWidth: 117.625,
                 frameHeight: 130,
             })
     }

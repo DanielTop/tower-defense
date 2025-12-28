@@ -55,7 +55,7 @@ export default class StartScene extends Phaser.Scene {
 
         btn.on('pointerdown', () => {
             this.sound.play('buttonClick', { volume: 0.5 })
-            this.scene.start(scene.GameScene)
+            this.scene.start(scene.LevelSelectScene)
         })
     }
 }

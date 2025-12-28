@@ -3,6 +3,7 @@ import Phaser from 'phaser'
 import GameScene from '@/Scenes/GameScene'
 import StartScene from '@/Scenes/StartScene'
 import LoadingScene from '@/Scenes/LoadingScene'
+import LevelSelectScene from '@/Scenes/LevelSelectScene'
 
 export const WIDTH = 1920
 export const HEIGHT = 1080
@@ -24,6 +25,7 @@ export const config: Phaser.Types.Core.GameConfig = {
     scene: [
         LoadingScene,
         StartScene,
+        LevelSelectScene,
         GameScene,
     ]
 }
@@ -32,10 +34,17 @@ export const events = {
     togglePlaceholderVisibility: 'toggleplaceholdervisibility',
     towerIsPlaced: 'towerisplaced',
     enemyKilled: 'enemykilled',
+    goldGenerated: 'goldgenerated',
+    buildingPlaced: 'buildingplaced',
+    towerUpgradeRequested: 'towerupgraderequested',
+    buildingUpgradeRequested: 'buildingupgraderequested',
+    towerSold: 'towersold',
+    buildingSold: 'buildingsold',
 }
 
 export const scene: Record<SceneKey, SceneKey> = {
     StartScene: 'StartScene',
     GameScene: 'GameScene',
     LoadingScene: 'LoadingScene',
+    LevelSelectScene: 'LevelSelectScene',
 }
